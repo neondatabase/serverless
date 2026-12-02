@@ -1083,6 +1083,11 @@ export declare interface PoolConfig extends ClientConfig {
     maxUses?: number | undefined;
     maxLifetimeSeconds?: number | undefined;
     Client?: (new () => any) | undefined;
+    /**
+     * Whether to enable query pipelining on this pool's connections.
+     * @see https://node-postgres.com/apis/pool
+     */
+    pipeline?: boolean | undefined;
 }
 
 declare interface PoolOptions extends PoolConfig {
