@@ -2,6 +2,7 @@ import { Client, Connection, type ClientConfig } from 'pg';
 import { Socket } from './shims/net';
 import { warnIfBrowser } from './http/utils';
 import { PACKAGE_URL } from './packageInfo';
+import { withNeonSessionTimeouts } from './sessionTimeoutOptions';
 
 export declare interface NeonClient {
   connection: Connection & {
@@ -37,7 +38,11 @@ export class NeonClient extends Client {
               ? { password: config.password }
               : {}),
           };
-    super({ fallback_application_name: PACKAGE_URL, ...resolved });
+    // Neon proxies drop dedicated statement/lock/idle timeout startup params;
+    // encode them into `options` (-c …) which the proxy does honour.
+    // @see https://github.com/neondatabase/serverless/issues/245
+    const withTimeouts = withNeonSessionTimeouts(resolved);
+    super({ fallback_application_name: PACKAGE_URL, ...withTimeouts });
   }
 
   override connect(): Promise<void>;

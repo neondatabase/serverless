@@ -49,6 +49,34 @@ test('uses the package URL as the default application name', () => {
   expect(namedClient.getStartupConf().application_name).toBe('custom-client');
 });
 
+/**
+ * @see https://github.com/neondatabase/serverless/issues/245
+ */
+test('encodes session timeouts into startup options for Neon proxies', () => {
+  const fromConfig = new WsClient({
+    connectionString: 'postgres://user@example.com/database',
+    statement_timeout: 4321,
+    lock_timeout: 100,
+  });
+  const options = fromConfig.getStartupConf().options ?? '';
+  expect(options).toContain('-c statement_timeout=4321');
+  expect(options).toContain('-c lock_timeout=100');
+
+  const fromString = new WsClient(
+    'postgres://user@example.com/database?statement_timeout=500',
+  );
+  expect(fromString.getStartupConf().options ?? '').toContain(
+    '-c statement_timeout=500',
+  );
+
+  const existing = new WsClient({
+    connectionString: 'postgres://user@example.com/database',
+    options: '-c statement_timeout=999',
+    statement_timeout: 4321,
+  });
+  expect(existing.getStartupConf().options).toBe('-c statement_timeout=999');
+});
+
 describe.each([
   {
     DB_URL: DB_DIRECT_URL,
