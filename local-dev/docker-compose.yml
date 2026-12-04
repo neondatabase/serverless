@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  wsproxy:
+    image: ghcr.io/neondatabase/wsproxy:latest
+    environment:
+      # Default only allows *.neon.tech:5432; override it so wsproxy will
+      # forward to our local postgres service instead.
+      ALLOW_ADDR_REGEX: "^postgres:5432$"
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres

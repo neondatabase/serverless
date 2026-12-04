@@ -2,6 +2,10 @@
 
 **This package comes configured to connect to a Neon database over a secure (`wss:`) WebSocket. If you're using a Neon database, you can ignore what follows.**
 
+**For local development and testing only**, see [`local-dev/`](local-dev/README.md)
+for a ready-made Docker Compose setup instead of the production instructions
+below.
+
 But you can also run your own WebSocket proxy, and configure it to allow onward connections to your own Postgres instances.
 
 First, you'll need to set up the proxy itself somewhere public-facing (or on `localhost` for development). See https://github.com/neondatabase/wsproxy for the Go code and instructions.
