@@ -303,6 +303,9 @@ These repos show how to use `@neondatabase/serverless` with a variety of environ
 
 This package comes configured to connect to a Neon database. But you can also use it to connect to your own Postgres instances if you [run your own WebSocket proxy](DEPLOY.md).
 
+For local development and testing only (not for production use), see
+[`local-dev/`](local-dev/README.md) for a one-command Docker Compose setup.
+
 ## Open-source
 
 This code is released under the [MIT license](LICENSE).
