@@ -289,6 +289,22 @@ export const config = {
 };
 ```
 
+## Troubleshooting
+
+### `fetch failed` when running behind an HTTP proxy
+
+If your network routes outbound traffic through an HTTP proxy (for example, `HTTPS_PROXY` is set), HTTP queries may fail with `NeonDbError: Error connecting to database: fetch failed`, even though tools such as `curl` can reach your database host.
+
+This is because Node's built-in `fetch` ignores proxy environment variables by default. On recent versions of Node.js (such as Node 24), you can turn proxy support on with an environment variable or a flag:
+
+```bash
+NODE_USE_ENV_PROXY=1 node your-script.js
+# or
+node --use-env-proxy your-script.js
+```
+
+On older versions of Node.js, configure a proxy-aware dispatcher for `fetch` yourself, for example with `undici`'s `EnvHttpProxyAgent` and `setGlobalDispatcher`.
+
 ## More examples
 
 These repos show how to use `@neondatabase/serverless` with a variety of environments and tools:
