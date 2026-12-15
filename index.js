@@ -1333,20 +1333,20 @@ this.config?.connectionString!==void 0||y.env.PGHOST!==void 0,s=y.env.USER??y.en
 host==="localhost"&&this.user===s&&this.database===s&&this.password===null)throw new Error(`No datab\
 ase host or connection string was set, and key parameters have default values (host: localhost, user\
 : ${s}, db: ${s}, password: null). Is an environment variable missing? Alternatively, if you intende\
-d to connect with these parameters, please set the host to 'localhost' explicitly.`);let o=super.connect(
-t),u=n.pipelineTLS&&this.ssl,c=n.pipelineConnect==="password";if(!u&&!n.pipelineConnect)return o;let l=this.
-connection;if(u&&l.on("connect",()=>l.stream.emit("data","S")),c){l.removeAllListeners("authenticati\
-onCleartextPassword"),l.removeAllListeners("readyForQuery"),l.once("readyForQuery",()=>l.on("readyFo\
-rQuery",this._handleReadyForQuery.bind(this)));let f=this.password,m=Promise.resolve(typeof f=="func\
-tion"?f():f),g=this.ssl?"sslconnect":"connect";l.on(g,()=>{this.neonConfig.disableWarningInBrowsers||
-Ve(),m.then(w=>{this.password=w,this._handleAuthCleartextPassword(),this._handleReadyForQuery()}).catch(
-w=>l.emit("error",w))})}return o}async _handleAuthSASLContinue(t){if(typeof crypto>"u"||crypto.subtle===
-void 0||crypto.subtle.importKey===void 0)throw new Error("Cannot use SASL auth when `crypto.subtle` \
-is not defined");let n=crypto.subtle,i=this.saslSession,s=this.password,o=t.data;if(i.message!=="SAS\
-LInitialResponse"||typeof s!="string"||typeof o!="string")throw new Error("SASL: protocol error");let u=Object.
-fromEntries(o.split(",").map(J=>{if(!/^.=/.test(J))throw new Error("SASL: Invalid attribute pair ent\
-ry");let se=J[0],qt=J.substring(2);return[se,qt]})),c=u.r,l=u.s,f=u.i;if(!c||!/^[!-+--~]+$/.test(c))
-throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce missing/unprintable");if(!l||!/^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.
+d to connect with these parameters, please set the host to 'localhost' explicitly.`);let o=t?super.connect(
+t):super.connect().then(()=>this),u=n.pipelineTLS&&this.ssl,c=n.pipelineConnect==="password";if(!u&&
+!n.pipelineConnect)return o;let l=this.connection;if(u&&l.on("connect",()=>l.stream.emit("data","S")),
+c){l.removeAllListeners("authenticationCleartextPassword"),l.removeAllListeners("readyForQuery"),l.once(
+"readyForQuery",()=>l.on("readyForQuery",this._handleReadyForQuery.bind(this)));let f=this.password,
+m=Promise.resolve(typeof f=="function"?f():f),g=this.ssl?"sslconnect":"connect";l.on(g,()=>{this.neonConfig.
+disableWarningInBrowsers||Ve(),m.then(w=>{this.password=w,this._handleAuthCleartextPassword(),this._handleReadyForQuery()}).
+catch(w=>l.emit("error",w))})}return o}async _handleAuthSASLContinue(t){if(typeof crypto>"u"||crypto.
+subtle===void 0||crypto.subtle.importKey===void 0)throw new Error("Cannot use SASL auth when `crypto\
+.subtle` is not defined");let n=crypto.subtle,i=this.saslSession,s=this.password,o=t.data;if(i.message!==
+"SASLInitialResponse"||typeof s!="string"||typeof o!="string")throw new Error("SASL: protocol error");
+let u=Object.fromEntries(o.split(",").map(J=>{if(!/^.=/.test(J))throw new Error("SASL: Invalid attri\
+bute pair entry");let se=J[0],qt=J.substring(2);return[se,qt]})),c=u.r,l=u.s,f=u.i;if(!c||!/^[!-+--~]+$/.
+test(c))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce missing/unprintable");if(!l||!/^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.
 test(l))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: salt missing/not base64");if(!f||!/^[1-9][0-9]*$/.
 test(f))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: missing/invalid iteration count");if(!c.startsWith(
 i.clientNonce))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not start with c\

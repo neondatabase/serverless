@@ -196,7 +196,7 @@ export declare class Client extends Client_2 {
     config?: string | ClientConfig | undefined;
     get neonConfig(): neonConfig;
     constructor(config?: string | ClientConfig | undefined);
-    connect(): Promise<void>;
+    connect(): Promise<this>;
     connect(callback: (err?: Error) => void): void;
     _handleAuthSASLContinue(msg: any): Promise<void>;
 }
@@ -220,7 +220,7 @@ export declare interface ClientBase extends ClientBase_2 {
 
 declare class ClientBase_2 extends EventEmitter {
     constructor(config?: string | ClientConfig);
-    connect(): Promise<void>;
+    connect(): Promise<void | ClientBase_2>;
     connect(callback: (err: Error) => void): void;
     query<T extends Submittable>(queryStream: T): T;
     query<R extends any[] = any[], I = any[]>(
@@ -1065,8 +1065,7 @@ declare class Pool_2 extends EventEmitter {
     ): this;
 }
 
-export declare interface PoolClient extends PoolClient_2 {
-    neonConfig: NeonConfigGlobalAndClient;
+export declare interface PoolClient extends Client, Pick<PoolClient_2, 'release'> {
 }
 
 declare interface PoolClient_2 extends ClientBase_2 {

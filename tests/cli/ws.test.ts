@@ -49,6 +49,16 @@ test('uses the package URL as the default application name', () => {
   expect(namedClient.getStartupConf().application_name).toBe('custom-client');
 });
 
+test('promise-based client.connect resolves to the connected client', async () => {
+  const client = new WsClient('postgres://user@example.com/database');
+  client.neonConfig.pipelineConnect = false;
+  (client as any)._connect = (callback: () => void) => callback();
+
+  const connected = await client.connect();
+
+  expect(connected).toBe(client);
+});
+
 describe.each([
   {
     DB_URL: DB_DIRECT_URL,

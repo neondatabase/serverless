@@ -40,7 +40,7 @@ export class NeonClient extends Client {
     super({ fallback_application_name: PACKAGE_URL, ...resolved });
   }
 
-  override connect(): Promise<void>;
+  override connect(): Promise<this>;
   override connect(callback: (err?: Error) => void): void;
   override connect(callback?: (err?: Error) => void) {
     const { neonConfig } = this;
@@ -75,7 +75,9 @@ export class NeonClient extends Client {
         `No database host or connection string was set, and key parameters have default values (host: localhost, user: ${defaultUser}, db: ${defaultUser}, password: null). Is an environment variable missing? Alternatively, if you intended to connect with these parameters, please set the host to 'localhost' explicitly.`,
       );
     // pipelining
-    const result = super.connect(callback as any) as void | Promise<void>;
+    const result = callback
+      ? super.connect(callback)
+      : super.connect().then(() => this);
 
     const pipelineTLS = neonConfig.pipelineTLS && this.ssl;
     const pipelineConnect = neonConfig.pipelineConnect === 'password';
