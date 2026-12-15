@@ -216,7 +216,7 @@ export class Connection extends EventEmitter {
 
 export class ClientBase extends EventEmitter {
   constructor(config?: string | ClientConfig);
-  connect(): Promise<void>;
+  connect(): Promise<void | ClientBase>;
   connect(callback: (err: Error) => void): void;
   query<T extends Submittable>(queryStream: T): T;
   query<R extends any[] = any[], I = any[]>(
