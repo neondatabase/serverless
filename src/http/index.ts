@@ -209,6 +209,7 @@ export function neon<
     deferrable: neonOptDeferrable,
     authToken,
     disableWarningInBrowsers,
+    types: neonOptTypes,
   } = neonOpts as HTTPTransactionOptions<ArrayMode, FullResults>;
 
   // this function is what's returned, with other functions (e.g. `query`, `transaction`) hanging off it
@@ -283,6 +284,7 @@ export function neon<
     let resolvedIsolationLevel = neonOptIsolationLevel; // default is undefined
     let resolvedReadOnly = neonOptReadOnly; // default is undefined
     let resolvedDeferrable = neonOptDeferrable; // default is undefined
+    let resolvedTypes = neonOptTypes; // default is undefined
 
     // batch query
     if (txnOpts !== undefined) {
@@ -300,6 +302,7 @@ export function neon<
       if (txnOpts.readOnly !== undefined) resolvedReadOnly = txnOpts.readOnly;
       if (txnOpts.deferrable !== undefined)
         resolvedDeferrable = txnOpts.deferrable;
+      if (txnOpts.types !== undefined) resolvedTypes = txnOpts.types;
     }
 
     // single query -- cannot be true at same time as `txnOpts !== undefined` above
@@ -316,6 +319,9 @@ export function neon<
 
     // --- resolve auth token usage ---
     let resolvedAuthToken = authToken;
+    if (txnOpts?.authToken !== undefined) {
+      resolvedAuthToken = txnOpts.authToken;
+    }
     if (!Array.isArray(allSqlOpts) && allSqlOpts?.authToken !== undefined) {
       resolvedAuthToken = allSqlOpts.authToken;
     }
@@ -404,7 +410,7 @@ export function neon<
           return processQueryResult(result, {
             arrayMode,
             fullResults,
-            types: sqlOpts.types,
+            types: sqlOpts.types ?? resolvedTypes,
           });
         });
       } else {
@@ -416,7 +422,7 @@ export function neon<
         return processQueryResult(rawResults, {
           arrayMode,
           fullResults,
-          types: sqlOpts.types,
+          types: sqlOpts.types ?? resolvedTypes,
         });
       }
     } else {
