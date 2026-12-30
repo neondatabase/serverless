@@ -108,14 +108,25 @@ export class NeonClient extends Client {
 
       // if the password is a function, we must resolve it before calling
       // _handleAuthCleartextPassword, otherwise the password message gets
-      // written to the wire *after* the query message
+      // written to the wire *after* the query message. Defer execution into a
+      // microtask and capture rejection immediately so sync throws don't unwind
+      // after super.connect() and fast rejections don't become unhandled before
+      // the socket connects.
       const password: any = this.password;
-      const passwordPromise = Promise.resolve(
+      const passwordPromise = Promise.resolve().then(() =>
         typeof password === 'function' ? password() : password,
       );
+      // Attach a no-op rejection handler immediately so fast/early rejections
+      // (including when the WebSocket never opens) never surface as unhandledRejection.
+      passwordPromise.catch(() => {});
+
+      let connectionErrored = false;
+      con.once('error', () => {
+        connectionErrored = true;
+      });
 
       const connectEvent = this.ssl ? 'sslconnect' : 'connect';
-      con.on(connectEvent, () => {
+      con.once(connectEvent, () => {
         if (!this.neonConfig.disableWarningInBrowsers) {
           warnIfBrowser();
         }
@@ -126,7 +137,13 @@ export class NeonClient extends Client {
             this._handleAuthCleartextPassword();
             this._handleReadyForQuery();
           })
-          .catch((reason) => con.emit('error', reason));
+          .catch((reason) => {
+            if (connectionErrored) return;
+            con.emit(
+              'error',
+              reason || new Error('Password function rejected'),
+            );
+          });
       });
     }
 
