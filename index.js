@@ -17,15 +17,15 @@ c)]<<2|ee[r.charCodeAt(c+1)]>>4,s[o++]=e&255),i===1&&(e=ee[r.charCodeAt(c)]<<10|
 t;s+=3)n=(r[s]<<16&16711680)+(r[s+1]<<8&65280)+(r[s+2]&255),i.push(No(n));return i.join("")}a(Wo,"en\
 codeChunk");function Ho(r){for(var e,t=r.length,n=t%3,i=[],s=16383,o=0,u=t-n;o<u;o+=s)i.push(Wo(r,o,
 o+s>u?u:o+s));return n===1?(e=r[t-1],i.push(le[e>>2]+le[e<<4&63]+"==")):n===2&&(e=(r[t-2]<<8)+r[t-1],
-i.push(le[e>>10]+le[e>>4&63]+le[e<<2&63]+"=")),i.join("")}a(Ho,"fromByteArray")});var jn=T(Wt=>{h();Wt.read=function(r,e,t,n,i){var s,o,u=i*8-n-1,c=(1<<u)-1,l=c>>1,f=-7,m=t?i-1:0,g=t?
--1:1,w=r[e+m];for(m+=g,s=w&(1<<-f)-1,w>>=-f,f+=u;f>0;s=s*256+r[e+m],m+=g,f-=8);for(o=s&(1<<-f)-1,s>>=
--f,f+=n;f>0;o=o*256+r[e+m],m+=g,f-=8);if(s===0)s=1-l;else{if(s===c)return o?NaN:(w?-1:1)*(1/0);o=o+Math.
-pow(2,n),s=s-l}return(w?-1:1)*o*Math.pow(2,s-n)};Wt.write=function(r,e,t,n,i,s){var o,u,c,l=s*8-i-1,
-f=(1<<l)-1,m=f>>1,g=i===23?Math.pow(2,-24)-Math.pow(2,-77):0,w=n?0:s-1,S=n?1:-1,k=e<0||e===0&&1/e<0?
+i.push(le[e>>10]+le[e>>4&63]+le[e<<2&63]+"=")),i.join("")}a(Ho,"fromByteArray")});var jn=T(Wt=>{h();Wt.read=function(r,e,t,n,i){var s,o,u=i*8-n-1,c=(1<<u)-1,l=c>>1,f=-7,y=t?i-1:0,g=t?
+-1:1,x=r[e+y];for(y+=g,s=x&(1<<-f)-1,x>>=-f,f+=u;f>0;s=s*256+r[e+y],y+=g,f-=8);for(o=s&(1<<-f)-1,s>>=
+-f,f+=n;f>0;o=o*256+r[e+y],y+=g,f-=8);if(s===0)s=1-l;else{if(s===c)return o?NaN:(x?-1:1)*(1/0);o=o+Math.
+pow(2,n),s=s-l}return(x?-1:1)*o*Math.pow(2,s-n)};Wt.write=function(r,e,t,n,i,s){var o,u,c,l=s*8-i-1,
+f=(1<<l)-1,y=f>>1,g=i===23?Math.pow(2,-24)-Math.pow(2,-77):0,x=n?0:s-1,w=n?1:-1,k=e<0||e===0&&1/e<0?
 1:0;for(e=Math.abs(e),isNaN(e)||e===1/0?(u=isNaN(e)?1:0,o=f):(o=Math.floor(Math.log(e)/Math.LN2),e*(c=
-Math.pow(2,-o))<1&&(o--,c*=2),o+m>=1?e+=g/c:e+=g*Math.pow(2,1-m),e*c>=2&&(o++,c/=2),o+m>=f?(u=0,o=f):
-o+m>=1?(u=(e*c-1)*Math.pow(2,i),o=o+m):(u=e*Math.pow(2,m-1)*Math.pow(2,i),o=0));i>=8;r[t+w]=u&255,w+=
-S,u/=256,i-=8);for(o=o<<i|u,l+=i;l>0;r[t+w]=o&255,w+=S,o/=256,l-=8);r[t+w-S]|=k*128}});var ai=T(Fe=>{"use strict";h();var Ht=Hn(),Le=jn(),$n=typeof Symbol=="function"&&typeof Symbol.for==
+Math.pow(2,-o))<1&&(o--,c*=2),o+y>=1?e+=g/c:e+=g*Math.pow(2,1-y),e*c>=2&&(o++,c/=2),o+y>=f?(u=0,o=f):
+o+y>=1?(u=(e*c-1)*Math.pow(2,i),o=o+y):(u=e*Math.pow(2,y-1)*Math.pow(2,i),o=0));i>=8;r[t+x]=u&255,x+=
+w,u/=256,i-=8);for(o=o<<i|u,l+=i;l>0;r[t+x]=o&255,x+=w,o/=256,l-=8);r[t+x-w]|=k*128}});var ai=T(Fe=>{"use strict";h();var Ht=Hn(),Le=jn(),$n=typeof Symbol=="function"&&typeof Symbol.for==
 "function"?Symbol.for("nodejs.util.inspect.custom"):null;Fe.Buffer=p;Fe.SlowBuffer=zo;Fe.INSPECT_MAX_BYTES=
 50;var ht=2147483647;Fe.kMaxLength=ht;p.TYPED_ARRAY_SUPPORT=jo();!p.TYPED_ARRAY_SUPPORT&&typeof console<
 "u"&&typeof console.error=="function"&&console.error("This browser lacks typed array (Uint8Array) su\
@@ -108,7 +108,7 @@ rget" argument must be one of type Buffer or Uint8Array. Received type '+typeof 
 0),n===void 0&&(n=e?e.length:0),i===void 0&&(i=0),s===void 0&&(s=this.length),t<0||n>e.length||i<0||
 s>this.length)throw new RangeError("out of range index");if(i>=s&&t>=n)return 0;if(i>=s)return-1;if(t>=
 n)return 1;if(t>>>=0,n>>>=0,i>>>=0,s>>>=0,this===e)return 0;let o=s-i,u=n-t,c=Math.min(o,u),l=this.slice(
-i,s),f=e.slice(t,n);for(let m=0;m<c;++m)if(l[m]!==f[m]){o=l[m],u=f[m];break}return o<u?-1:u<o?1:0},"\
+i,s),f=e.slice(t,n);for(let y=0;y<c;++y)if(l[y]!==f[y]){o=l[y],u=f[y];break}return o<u?-1:u<o?1:0},"\
 compare");function Jn(r,e,t,n,i){if(r.length===0)return-1;if(typeof t=="string"?(n=t,t=0):t>2147483647?
 t=2147483647:t<-2147483648&&(t=-2147483648),t=+t,Yt(t)&&(t=i?0:r.length-1),t<0&&(t=r.length+t),t>=r.
 length){if(i)return-1;t=r.length-1}else if(t<0)if(i)t=0;else return-1;if(typeof e=="string"&&(e=p.from(
@@ -117,9 +117,9 @@ prototype.indexOf=="function"?i?Uint8Array.prototype.indexOf.call(r,e,t):Uint8Ar
 call(r,e,t):Gn(r,[e],t,n,i);throw new TypeError("val must be string, number or Buffer")}a(Jn,"bidire\
 ctionalIndexOf");function Gn(r,e,t,n,i){let s=1,o=r.length,u=e.length;if(n!==void 0&&(n=String(n).toLowerCase(),
 n==="ucs2"||n==="ucs-2"||n==="utf16le"||n==="utf-16le")){if(r.length<2||e.length<2)return-1;s=2,o/=2,
-u/=2,t/=2}function c(f,m){return s===1?f[m]:f.readUInt16BE(m*s)}a(c,"read");let l;if(i){let f=-1;for(l=
+u/=2,t/=2}function c(f,y){return s===1?f[y]:f.readUInt16BE(y*s)}a(c,"read");let l;if(i){let f=-1;for(l=
 t;l<o;l++)if(c(r,l)===c(e,f===-1?0:l-f)){if(f===-1&&(f=l),l-f+1===u)return f*s}else f!==-1&&(l-=l-f),
-f=-1}else for(t+u>o&&(t=o-u),l=t;l>=0;l--){let f=!0;for(let m=0;m<u;m++)if(c(r,l+m)!==c(e,m)){f=!1;break}
+f=-1}else for(t+u>o&&(t=o-u),l=t;l>=0;l--){let f=!0;for(let y=0;y<u;y++)if(c(r,l+y)!==c(e,y)){f=!1;break}
 if(f)return l}return-1}a(Gn,"arrayIndexOf");p.prototype.includes=a(function(e,t,n){return this.indexOf(
 e,t,n)!==-1},"includes");p.prototype.indexOf=a(function(e,t,n){return Jn(this,e,t,n,!0)},"indexOf");
 p.prototype.lastIndexOf=a(function(e,t,n){return Jn(this,e,t,n,!1)},"lastIndexOf");function Zo(r,e,t,n){
@@ -139,11 +139,11 @@ if(o)throw new TypeError("Unknown encoding: "+i);i=(""+i).toLowerCase(),o=!0}},"
 toJSON=a(function(){return{type:"Buffer",data:Array.prototype.slice.call(this._arr||this,0)}},"toJSO\
 N");function ra(r,e,t){return e===0&&t===r.length?Ht.fromByteArray(r):Ht.fromByteArray(r.slice(e,t))}
 a(ra,"base64Slice");function Xn(r,e,t){t=Math.min(r.length,t);let n=[],i=e;for(;i<t;){let s=r[i],o=null,
-u=s>239?4:s>223?3:s>191?2:1;if(i+u<=t){let c,l,f,m;switch(u){case 1:s<128&&(o=s);break;case 2:c=r[i+
-1],(c&192)===128&&(m=(s&31)<<6|c&63,m>127&&(o=m));break;case 3:c=r[i+1],l=r[i+2],(c&192)===128&&(l&192)===
-128&&(m=(s&15)<<12|(c&63)<<6|l&63,m>2047&&(m<55296||m>57343)&&(o=m));break;case 4:c=r[i+1],l=r[i+2],
-f=r[i+3],(c&192)===128&&(l&192)===128&&(f&192)===128&&(m=(s&15)<<18|(c&63)<<12|(l&63)<<6|f&63,m>65535&&
-m<1114112&&(o=m))}}o===null?(o=65533,u=1):o>65535&&(o-=65536,n.push(o>>>10&1023|55296),o=56320|o&1023),
+u=s>239?4:s>223?3:s>191?2:1;if(i+u<=t){let c,l,f,y;switch(u){case 1:s<128&&(o=s);break;case 2:c=r[i+
+1],(c&192)===128&&(y=(s&31)<<6|c&63,y>127&&(o=y));break;case 3:c=r[i+1],l=r[i+2],(c&192)===128&&(l&192)===
+128&&(y=(s&15)<<12|(c&63)<<6|l&63,y>2047&&(y<55296||y>57343)&&(o=y));break;case 4:c=r[i+1],l=r[i+2],
+f=r[i+3],(c&192)===128&&(l&192)===128&&(f&192)===128&&(y=(s&15)<<18|(c&63)<<12|(l&63)<<6|f&63,y>65535&&
+y<1114112&&(o=y))}}o===null?(o=65533,u=1):o>65535&&(o-=65536,n.push(o>>>10&1023|55296),o=56320|o&1023),
 n.push(o),i+=u}return na(n)}a(Xn,"utf8Slice");var Kn=4096;function na(r){let e=r.length;if(e<=Kn)return String.
 fromCharCode.apply(String,r);let t="",n=0;for(;n<e;)t+=String.fromCharCode.apply(String,r.slice(n,n+=
 Kn));return t}a(na,"decodeCodePointsArray");function ia(r,e,t){let n="";t=Math.min(r.length,t);for(let i=e;i<
@@ -290,10 +290,10 @@ null&&r.constructor.name!=null&&r.constructor.name===e.name}a(fe,"isInstance");f
 r}a(Yt,"numberIsNaN");var pa=(function(){let r="0123456789abcdef",e=new Array(256);for(let t=0;t<16;++t){
 let n=t*16;for(let i=0;i<16;++i)e[n+i]=r[t]+r[i]}return e})();function ve(r){return typeof BigInt>"u"?
 da:r}a(ve,"defineBigIntMethod");function da(){throw new Error("BigInt not supported")}a(da,"BufferBi\
-gIntNotDefined")});var b,x,v,d,y,h=K(()=>{"use strict";b=globalThis,x=globalThis.setImmediate??(r=>setTimeout(r,0)),v=globalThis.
+gIntNotDefined")});var b,v,S,d,m,h=K(()=>{"use strict";b=globalThis,v=globalThis.setImmediate??(r=>setTimeout(r,0)),S=globalThis.
 clearImmediate??(r=>clearTimeout(r)),d=typeof globalThis.Buffer=="function"&&typeof globalThis.Buffer.
-allocUnsafe=="function"?globalThis.Buffer:ai().Buffer,y=globalThis.process??{};y.env??(y.env={});try{
-y.nextTick(()=>{})}catch{let e=Promise.resolve();y.nextTick=e.then.bind(e)}});var Se=T((_f,tr)=>{"use strict";h();var Oe=typeof Reflect=="object"?Reflect:null,mi=Oe&&typeof Oe.apply==
+allocUnsafe=="function"?globalThis.Buffer:ai().Buffer,m=globalThis.process??{};m.env??(m.env={});try{
+m.nextTick(()=>{})}catch{let e=Promise.resolve();m.nextTick=e.then.bind(e)}});var Se=T((_f,tr)=>{"use strict";h();var Oe=typeof Reflect=="object"?Reflect:null,mi=Oe&&typeof Oe.apply==
 "function"?Oe.apply:a(function(e,t,n){return Function.prototype.apply.call(e,t,n)},"ReflectApply"),bt;
 Oe&&typeof Oe.ownKeys=="function"?bt=Oe.ownKeys:Object.getOwnPropertySymbols?bt=a(function(e){return Object.
 getOwnPropertyNames(e).concat(Object.getOwnPropertySymbols(e))},"ReflectOwnKeys"):bt=a(function(e){return Object.
@@ -399,17 +399,17 @@ ng");return typeof i=="function"?i(t,n):`${i}?address=${t}:${n}`}setNoDelay(){re
 return this}ref(){return this}unref(){return this}connect(t,n,i){this.connecting=!0,i&&this.once("co\
 nnect",i);let s=a(()=>{this.connecting=!1,this.pending=!1,this.emit("connect"),this.emit("ready")},"\
 handleWebSocketOpen"),o=a((c,l=!1)=>{c.binaryType="arraybuffer",c.addEventListener("error",f=>{this.
-emit("error",f),this.emit("close")}),c.addEventListener("message",f=>{if(this.tlsState===0){let m=d.
-from(f.data);this.emit("data",m)}}),c.addEventListener("close",()=>{this.destroyed=!0,this.emit("clo\
+emit("error",f),this.emit("close")}),c.addEventListener("message",f=>{if(this.tlsState===0){let y=d.
+from(f.data);this.emit("data",y)}}),c.addEventListener("close",()=>{this.destroyed=!0,this.emit("clo\
 se")}),l?s():c.addEventListener("open",s)},"configureWebSocket"),u;try{u=this.wsProxyAddrForHost(n,typeof t==
 "string"?parseInt(t,10):t)}catch(c){this.emit("error",c),this.emit("close");return}try{let l=(this.useSecureWebSocket?
 "wss:":"ws:")+"//"+u;if(this.webSocketConstructor!==void 0)this.ws=new this.webSocketConstructor(l),
 o(this.ws);else try{this.ws=new WebSocket(l),o(this.ws)}catch{this.ws=new __unstable_WebSocket(l),o(
 this.ws)}}catch(c){let f=(this.useSecureWebSocket?"https:":"http:")+"//"+u;fetch(f,{headers:{Upgrade:"\
-websocket"}}).then(m=>{if(this.ws=m.webSocket,this.ws==null)throw c;this.ws.accept(),o(this.ws,!0)}).
-catch(m=>{this.emit("error",new Error(`All attempts to open a WebSocket to connect to the database f\
+websocket"}}).then(y=>{if(this.ws=y.webSocket,this.ws==null)throw c;this.ws.accept(),o(this.ws,!0)}).
+catch(y=>{this.emit("error",new Error(`All attempts to open a WebSocket to connect to the database f\
 ailed. Please refer to https://github.com/neondatabase/serverless/blob/main/CONFIG.md#websocketconst\
-ructor-typeof-websocket--undefined. Details: ${m}`)),this.emit("close")})}}async startTls(t){if(this.
+ructor-typeof-websocket--undefined. Details: ${y}`)),this.emit("close")})}}async startTls(t){if(this.
 subtls===void 0)throw new Error("For Postgres SSL connections, you must set `neonConfig.subtls` to t\
 he subtls library. See https://github.com/neondatabase/serverless/blob/main/CONFIG.md for more infor\
 mation.");this.tlsState=1;let n=await this.subtls.TrustedCert.databaseFromPEM(this.rootCerts),i=new this.
@@ -447,9 +447,9 @@ parse(r,e)},"parse")}},"create")}});var Fi=T((Qf,Bi)=>{"use strict";h();var Qa=/
 qa=/^(\d{1,})-(\d{2})-(\d{2})( BC)?$/,Na=/([Z+-])(\d{2})?:?(\d{2})?:?(\d{2})?/,Wa=/^-?infinity$/;Bi.
 exports=a(function(e){if(Wa.test(e))return Number(e.replace("i","I"));var t=Qa.exec(e);if(!t)return Ha(
 e)||null;var n=!!t[8],i=parseInt(t[1],10);n&&(i=Li(i));var s=parseInt(t[2],10)-1,o=t[3],u=parseInt(t[4],
-10),c=parseInt(t[5],10),l=parseInt(t[6],10),f=t[7];f=f?1e3*parseFloat(f):0;var m,g=ja(e);return g!=null?
-(m=new Date(Date.UTC(i,s,o,u,c,l,f)),sr(i)&&m.setUTCFullYear(i),g!==0&&m.setTime(m.getTime()-g)):(m=
-new Date(i,s,o,u,c,l,f),sr(i)&&m.setFullYear(i)),m},"parseDate");function Ha(r){var e=qa.exec(r);if(e){
+10),c=parseInt(t[5],10),l=parseInt(t[6],10),f=t[7];f=f?1e3*parseFloat(f):0;var y,g=ja(e);return g!=null?
+(y=new Date(Date.UTC(i,s,o,u,c,l,f)),sr(i)&&y.setUTCFullYear(i),g!==0&&y.setTime(y.getTime()-g)):(y=
+new Date(i,s,o,u,c,l,f),sr(i)&&y.setFullYear(i)),y},"parseDate");function Ha(r){var e=qa.exec(r);if(e){
 var t=parseInt(e[1],10),n=!!e[4];n&&(t=Li(t));var i=parseInt(e[2],10)-1,s=e[3],o=new Date(t,i,s);return sr(
 t)&&o.setFullYear(t),o}}a(Ha,"getDate");function ja(r){if(r.endsWith("+00"))return 0;var e=Na.exec(r.
 split(" ")[1]);if(e){var t=e[1];if(t==="Z")return 0;var n=t==="-"?-1:1,i=parseInt(e[2],10)*3600+parseInt(
@@ -505,12 +505,12 @@ t,t=o/z>>>0,u=""+(o-z*t),t===0&&e===0)return n+u+i;for(c="",l=6-u.length,f=0;f<l
 {if(s=e%z,e=e/z>>>0,o=4294967296*s+t,t=o/z>>>0,u=""+(o-z*t),t===0&&e===0)return n+u+i;for(c="",l=6-u.
 length,f=0;f<l;f++)c+="0";i=c+u+i}{if(s=e%z,e=e/z>>>0,o=4294967296*s+t,t=o/z>>>0,u=""+(o-z*t),t===0&&
 e===0)return n+u+i;for(c="",l=6-u.length,f=0;f<l;f++)c+="0";i=c+u+i}return s=e%z,o=4294967296*s+t,u=
-""+o%z,n+u+i}a(du,"readInt8");zi.exports=du});var ts=T((nh,es)=>{h();var yu=Yi(),B=a(function(r,e,t,n,i){t=t||0,n=n||!1,i=i||function(w,S,k){return w*
-Math.pow(2,k)+S};var s=t>>3,o=a(function(w){return n?~w&255:w},"inv"),u=255,c=8-t%8;e<c&&(u=255<<8-e&
-255,c=e),t&&(u=u>>t%8);var l=0;t%8+e>=8&&(l=i(0,o(r[s])&u,c));for(var f=e+t>>3,m=s+1;m<f;m++)l=i(l,o(
-r[m]),8);var g=(e+t)%8;return g>0&&(l=i(l,o(r[f])>>8-g,g)),l},"parseBits"),Xi=a(function(r,e,t){var n=Math.
-pow(2,t-1)-1,i=B(r,1),s=B(r,t,1);if(s===0)return 0;var o=1,u=a(function(l,f,m){l===0&&(l=1);for(var g=1;g<=
-m;g++)o/=2,(f&1<<m-g)>0&&(l+=o);return l},"parsePrecisionBits"),c=B(r,e,t+1,!1,u);return s==Math.pow(
+""+o%z,n+u+i}a(du,"readInt8");zi.exports=du});var ts=T((nh,es)=>{h();var yu=Yi(),B=a(function(r,e,t,n,i){t=t||0,n=n||!1,i=i||function(x,w,k){return x*
+Math.pow(2,k)+w};var s=t>>3,o=a(function(x){return n?~x&255:x},"inv"),u=255,c=8-t%8;e<c&&(u=255<<8-e&
+255,c=e),t&&(u=u>>t%8);var l=0;t%8+e>=8&&(l=i(0,o(r[s])&u,c));for(var f=e+t>>3,y=s+1;y<f;y++)l=i(l,o(
+r[y]),8);var g=(e+t)%8;return g>0&&(l=i(l,o(r[f])>>8-g,g)),l},"parseBits"),Xi=a(function(r,e,t){var n=Math.
+pow(2,t-1)-1,i=B(r,1),s=B(r,t,1);if(s===0)return 0;var o=1,u=a(function(l,f,y){l===0&&(l=1);for(var g=1;g<=
+y;g++)o/=2,(f&1<<y-g)>0&&(l+=o);return l},"parsePrecisionBits"),c=B(r,e,t+1,!1,u);return s==Math.pow(
 2,t+1)-1?c===0?i===0?1/0:-1/0:NaN:(i===0?1:-1)*Math.pow(2,s-n)*c},"parseFloatFromBits"),mu=a(function(r){
 return B(r,1)==1?-1*(B(r,15,1,!0)+1):B(r,15,1)},"parseInt16"),Zi=a(function(r){return B(r,1)==1?-1*(B(
 r,31,1,!0)+1):B(r,31,1)},"parseInt32"),gu=a(function(r){return Xi(r,23,8)},"parseFloat32"),wu=a(function(r){
@@ -521,10 +521,10 @@ pow(1e4,B(r,16,16)),n=0,i=[],s=B(r,16),o=0;o<s;o++)n+=B(r,16,64+16*o)*t,t/=1e4;v
 6e4),i.usec=n%1e3,i.getMicroSeconds=function(){return this.usec},i.setMicroSeconds=function(s){this.
 usec=s},i.getUTCMicroSeconds=function(){return this.usec},i},"parseDate"),Je=a(function(r){for(var e=B(
 r,32),t=B(r,32,32),n=B(r,32,64),i=96,s=[],o=0;o<e;o++)s[o]=B(r,32,i),i+=32,i+=32;var u=a(function(l){
-var f=B(r,32,i);if(i+=32,f==4294967295)return null;var m;if(l==23||l==20)return m=B(r,f*8,i),i+=f*8,
-m;if(l==25)return m=r.toString(this.encoding,i>>3,(i+=f<<3)>>3),m;console.log("ERROR: ElementType no\
-t implemented: "+l)},"parseElement"),c=a(function(l,f){var m=[],g;if(l.length>1){var w=l.shift();for(g=
-0;g<w;g++)m[g]=c(l,f);l.unshift(w)}else for(g=0;g<l[0];g++)m[g]=u(f);return m},"parse");return c(s,n)},
+var f=B(r,32,i);if(i+=32,f==4294967295)return null;var y;if(l==23||l==20)return y=B(r,f*8,i),i+=f*8,
+y;if(l==25)return y=r.toString(this.encoding,i>>3,(i+=f<<3)>>3),y;console.log("ERROR: ElementType no\
+t implemented: "+l)},"parseElement"),c=a(function(l,f){var y=[],g;if(l.length>1){var x=l.shift();for(g=
+0;g<x;g++)y[g]=c(l,f);l.unshift(x)}else for(g=0;g<l[0];g++)y[g]=u(f);return y},"parse");return c(s,n)},
 "parseArray"),xu=a(function(r){return r.toString("utf8")},"parseText"),vu=a(function(r){return r===null?
 null:B(r,8)>0},"parseBool"),Su=a(function(r){r(20,yu),r(21,mu),r(23,Zi),r(26,Zi),r(1700,bu),r(700,gu),
 r(701,wu),r(16,vu),r(1114,Ji.bind(null,!1)),r(1184,Ji.bind(null,!0)),r(1e3,Je),r(1007,Je),r(1016,Je),
@@ -544,23 +544,23 @@ Xe.binary[r]=e})});var _t=T((fh,ss)=>{"use strict";h();var Pu=tt();function Ct(r
 binary":return this.binary;default:return{}}};Ct.prototype.setTypeParser=function(r,e,t){typeof e=="\
 function"&&(t=e,e="text"),this.getOverrides(e)[r]=t};Ct.prototype.getTypeParser=function(r,e){return e=
 e||"text",this.getOverrides(e)[r]||this._types.getTypeParser(r,e)};ss.exports=Ct});function rt(r){let e=1779033703,t=3144134277,n=1013904242,i=2773480762,s=1359893119,o=2600822924,u=528734635,
-c=1541459225,l=0,f=0,m=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,
+c=1541459225,l=0,f=0,y=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,
 2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,
 4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,
 3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,
 1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,
 275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,
 2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],g=a((I,C)=>I>>>C|I<<32-
-C,"rrot"),w=new Uint32Array(64),S=new Uint8Array(64),k=a(()=>{for(let R=0,$=0;R<16;R++,$+=4)w[R]=S[$]<<
-24|S[$+1]<<16|S[$+2]<<8|S[$+3];for(let R=16;R<64;R++){let $=g(w[R-15],7)^g(w[R-15],18)^w[R-15]>>>3,Ae=g(
-w[R-2],17)^g(w[R-2],19)^w[R-2]>>>10;w[R]=w[R-16]+$+w[R-7]+Ae|0}let I=e,C=t,ne=n,ie=i,j=s,oe=o,ae=u,we=c;
-for(let R=0;R<64;R++){let $=g(j,6)^g(j,11)^g(j,25),Ae=j&oe^~j&ae,ue=we+$+Ae+m[R]+w[R]|0,Ie=g(I,2)^g(
+C,"rrot"),x=new Uint32Array(64),w=new Uint8Array(64),k=a(()=>{for(let R=0,$=0;R<16;R++,$+=4)x[R]=w[$]<<
+24|w[$+1]<<16|w[$+2]<<8|w[$+3];for(let R=16;R<64;R++){let $=g(x[R-15],7)^g(x[R-15],18)^x[R-15]>>>3,Ae=g(
+x[R-2],17)^g(x[R-2],19)^x[R-2]>>>10;x[R]=x[R-16]+$+x[R-7]+Ae|0}let I=e,C=t,ne=n,ie=i,j=s,oe=o,ae=u,we=c;
+for(let R=0;R<64;R++){let $=g(j,6)^g(j,11)^g(j,25),Ae=j&oe^~j&ae,ue=we+$+Ae+y[R]+x[R]|0,Ie=g(I,2)^g(
 I,13)^g(I,22),ce=I&C^I&ne^C&ne,G=Ie+ce|0;we=ae,ae=oe,oe=j,j=ie+ue|0,ie=ne,ne=C,C=I,I=ue+G|0}e=e+I|0,
 t=t+C|0,n=n+ne|0,i=i+ie|0,s=s+j|0,o=o+oe|0,u=u+ae|0,c=c+we|0,f=0},"process"),Q=a(I=>{typeof I=="stri\
-ng"&&(I=new TextEncoder().encode(I));for(let C=0;C<I.length;C++)S[f++]=I[C],f===64&&k();l+=I.length},
-"add"),de=a(()=>{if(S[f++]=128,f==64&&k(),f+8>64){for(;f<64;)S[f++]=0;k()}for(;f<58;)S[f++]=0;let I=l*
-8;S[f++]=I/1099511627776&255,S[f++]=I/4294967296&255,S[f++]=I>>>24,S[f++]=I>>>16&255,S[f++]=I>>>8&255,
-S[f++]=I&255,k();let C=new Uint8Array(32);return C[0]=e>>>24,C[1]=e>>>16&255,C[2]=e>>>8&255,C[3]=e&255,
+ng"&&(I=new TextEncoder().encode(I));for(let C=0;C<I.length;C++)w[f++]=I[C],f===64&&k();l+=I.length},
+"add"),de=a(()=>{if(w[f++]=128,f==64&&k(),f+8>64){for(;f<64;)w[f++]=0;k()}for(;f<58;)w[f++]=0;let I=l*
+8;w[f++]=I/1099511627776&255,w[f++]=I/4294967296&255,w[f++]=I>>>24,w[f++]=I>>>16&255,w[f++]=I>>>8&255,
+w[f++]=I&255,k();let C=new Uint8Array(32);return C[0]=e>>>24,C[1]=e>>>16&255,C[2]=e>>>8&255,C[3]=e&255,
 C[4]=t>>>24,C[5]=t>>>16&255,C[6]=t>>>8&255,C[7]=t&255,C[8]=n>>>24,C[9]=n>>>16&255,C[10]=n>>>8&255,C[11]=
 n&255,C[12]=i>>>24,C[13]=i>>>16&255,C[14]=i>>>8&255,C[15]=i&255,C[16]=s>>>24,C[17]=s>>>16&255,C[18]=
 s>>>8&255,C[19]=s&255,C[20]=o>>>24,C[21]=o>>>16&255,C[22]=o>>>8&255,C[23]=o&255,C[24]=u>>>24,C[25]=u>>>
@@ -638,8 +638,8 @@ t));let n=e.length;if(n>64)e=rt(e);else if(n<64){let c=new Uint8Array(64);c.set(
 64),s=new Uint8Array(64);for(let c=0;c<64;c++)i[c]=54^e[c],s[c]=92^e[c];let o=new Uint8Array(t.length+
 64);o.set(i,0),o.set(t,64);let u=new Uint8Array(96);return u.set(s,0),u.set(rt(o),64),d.from(rt(u))},
 "digest")}},"update")}}var pr=K(()=>{"use strict";h();os();as();a(Ru,"randomBytes");a(Lu,"createHash");
-a(Bu,"createHmac")});var it=T((Ah,dr)=>{"use strict";h();dr.exports={host:"localhost",user:y.platform==="win32"?y.env.USERNAME:
-y.env.USER,database:void 0,password:null,connectionString:void 0,port:5432,rows:0,binary:!1,max:10,idleTimeoutMillis:3e4,
+a(Bu,"createHmac")});var it=T((Ah,dr)=>{"use strict";h();dr.exports={host:"localhost",user:m.platform==="win32"?m.env.USERNAME:
+m.env.USER,database:void 0,password:null,connectionString:void 0,port:5432,rows:0,binary:!1,max:10,idleTimeoutMillis:3e4,
 client_encoding:"",ssl:!1,application_name:void 0,fallback_application_name:void 0,options:void 0,parseInputDatesAsUTC:!1,
 statement_timeout:!1,lock_timeout:!1,idle_in_transaction_session_timeout:!1,query_timeout:!1,connect_timeout:0,
 keepalives:1,keepalives_idle:0};var De=tt(),Fu=De.getTypeParser(20,"text"),Mu=De.getTypeParser(1016,
@@ -675,9 +675,9 @@ L: SCRAM-SERVER-FIRST-MESSAGE: serverData must be a string");let n=Yu(t);if(n.no
 if(n.nonce.length===r.clientNonce.length)throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server n\
 once is too short")}else throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not st\
 art with client nonce");var i=d.from(n.salt,"base64"),s=Xu(e,i,n.iteration),o=Qe(s,"Client Key"),u=Ju(
-o),c="n=*,r="+r.clientNonce,l="r="+n.nonce+",s="+n.salt+",i="+n.iteration,f="c=biws,r="+n.nonce,m=c+
-","+l+","+f,g=Qe(u,m),w=ws(o,g),S=w.toString("base64"),k=Qe(s,"Server Key"),Q=Qe(k,m);r.message="SAS\
-LResponse",r.serverSignature=Q.toString("base64"),r.response=f+",p="+S}a(Ku,"continueSession");function Vu(r,e){
+o),c="n=*,r="+r.clientNonce,l="r="+n.nonce+",s="+n.salt+",i="+n.iteration,f="c=biws,r="+n.nonce,y=c+
+","+l+","+f,g=Qe(u,y),x=ws(o,g),w=x.toString("base64"),k=Qe(s,"Server Key"),Q=Qe(k,y);r.message="SAS\
+LResponse",r.serverSignature=Q.toString("base64"),r.response=f+",p="+w}a(Ku,"continueSession");function Vu(r,e){
 if(r.message!=="SASLResponse")throw new Error("SASL: Last message was not SASLResponse");if(typeof e!=
 "string")throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: serverData must be a string");let{serverSignature:t}=Zu(
 e);if(t!==r.serverSignature)throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature does\
@@ -721,14 +721,14 @@ RegExp)&&!r[Symbol.split]&&(t=r,r=/\r?\n/);break;case 2:typeof r=="function"?(t=
 !0;let n=new nc(t);return n[Ee]="",n[It]=new ic("utf8"),n.matcher=r,n.mapper=e,n.maxLength=t.maxLength,
 n.skipOverflow=t.skipOverflow||!1,n.overflow=!1,n._destroy=function(i,s){this._writableState.errorEmitted=
 !1,s(i)},n}a(ac,"split");Cs.exports=ac});var Ps=T((tp,ge)=>{"use strict";h();var Ts=(br(),O(wr)),uc=(Er(),O(Sr)).Stream,cc=_s(),Is=(at(),O(ot)),
-lc=5432,Pt=y.platform==="win32",ut=y.stderr,fc=56,hc=7,pc=61440,dc=32768;function yc(r){return(r&pc)==
+lc=5432,Pt=m.platform==="win32",ut=m.stderr,fc=56,hc=7,pc=61440,dc=32768;function yc(r){return(r&pc)==
 dc}a(yc,"isRegFile");var qe=["host","port","database","user","password"],_r=qe.length,mc=qe[_r-1];function Tr(){
 var r=ut instanceof uc&&ut.writable===!0;if(r){var e=Array.prototype.slice.call(arguments).concat(`
 `);ut.write(Is.format.apply(Is,e))}}a(Tr,"warn");Object.defineProperty(ge.exports,"isWin",{get:a(function(){
 return Pt},"get"),set:a(function(r){Pt=r},"set")});ge.exports.warnTo=function(r){var e=ut;return ut=
-r,e};ge.exports.getFileName=function(r){var e=r||y.env,t=e.PGPASSFILE||(Pt?Ts.join(e.APPDATA||"./","\
+r,e};ge.exports.getFileName=function(r){var e=r||m.env,t=e.PGPASSFILE||(Pt?Ts.join(e.APPDATA||"./","\
 postgresql","pgpass.conf"):Ts.join(e.HOME||"./",".pgpass"));return t};ge.exports.usePgPass=function(r,e){
-return Object.prototype.hasOwnProperty.call(y.env,"PGPASSWORD")?!1:Pt?!0:(e=e||"<unkn>",yc(r.mode)?r.
+return Object.prototype.hasOwnProperty.call(m.env,"PGPASSWORD")?!1:Pt?!0:(e=e||"<unkn>",yc(r.mode)?r.
 mode&(fc|hc)?(Tr('WARNING: password file "%s" has group or world access; permissions should be u=rw \
 (0600) or less',e),!1):!0:(Tr('WARNING: password file "%s" is not a plain file',e),!1))};var gc=ge.exports.
 match=function(r,e){return qe.slice(0,-1).reduce(function(t,n,i){return i==1&&Number(r[n]||lc)===Number(
@@ -737,8 +737,8 @@ cc());function s(c){var l=wc(c);l&&bc(l)&&gc(r,l)&&(n=l[mc],i.end())}a(s,"onLine
 e.destroy(),t(n)},"onEnd"),u=a(function(c){e.destroy(),Tr("WARNING: error on reading file: %s",c),t(
 void 0)},"onErr");e.on("error",u),i.on("data",s).on("end",o).on("error",u)};var wc=ge.exports.parseLine=
 function(r){if(r.length<11||r.match(/^\s+#/))return null;for(var e="",t="",n=0,i=0,s=0,o={},u=!1,c=a(
-function(f,m,g){var w=r.substring(m,g);Object.hasOwnProperty.call(y.env,"PGPASS_NO_DEESCAPE")||(w=w.
-replace(/\\([:\\])/g,"$1")),o[qe[f]]=w},"addToObj"),l=0;l<r.length-1;l+=1){if(e=r.charAt(l+1),t=r.charAt(
+function(f,y,g){var x=r.substring(y,g);Object.hasOwnProperty.call(m.env,"PGPASS_NO_DEESCAPE")||(x=x.
+replace(/\\([:\\])/g,"$1")),o[qe[f]]=x},"addToObj"),l=0;l<r.length-1;l+=1){if(e=r.charAt(l+1),t=r.charAt(
 l),u=n==_r-1,u){c(n,i);break}l>=0&&e==":"&&t!=="\\"&&(c(n,i,l+1),i=l+2,n+=1)}return o=Object.keys(o).
 length===_r?o:null,o},bc=ge.exports.isValidEntry=function(r){for(var e={0:function(o){return o.length>
 0},1:function(o){return o==="*"?!0:(o=Number(o),isFinite(o)&&o>0&&o<9007199254740992&&Math.floor(o)===
@@ -746,10 +746,10 @@ o)},2:function(o){return o.length>0},3:function(o){return o.length>0},4:function
 0}},t=0;t<qe.length;t+=1){var n=e[t],i=r[qe[t]]||"",s=n(i);if(!s)return!1}return!0}});var Ls=T((sp,Ir)=>{"use strict";h();var ip=(br(),O(wr)),Rs=(vr(),O(xr)),Rt=Ps();Ir.exports=function(r,e){
 var t=Rt.getFileName();Rs.stat(t,function(n,i){if(n||!Rt.usePgPass(i,t))return e(void 0);var s=Rs.createReadStream(
 t);Rt.getPassword(r,s,e)})};Ir.exports.warnTo=Rt.warnTo});var Bs={};X(Bs,{default:()=>xc});var xc,Fs=K(()=>{"use strict";h();xc={}});var Ms={};X(Ms,{parse:()=>vc});function vc(r,e=!1){let{protocol:t}=new URL(r),n="http:"+r.substring(
-t.length),{username:i,password:s,host:o,hostname:u,port:c,pathname:l,search:f,searchParams:m,hash:g}=new URL(
-n);s=decodeURIComponent(s),i=decodeURIComponent(i),l=decodeURIComponent(l);let w=i+":"+s,S=e?Object.
-fromEntries(m.entries()):f;return{href:r,protocol:t,auth:w,username:i,password:s,host:o,hostname:u,port:c,
-pathname:l,search:f,query:S,hash:g}}var ks=K(()=>{"use strict";h();a(vc,"parse")});var Lr=T((lp,Os)=>{"use strict";h();var Sc=(ks(),O(Ms)),Pr=(vr(),O(xr));function Rr(r){if(r.charAt(0)===
+t.length),{username:i,password:s,host:o,hostname:u,port:c,pathname:l,search:f,searchParams:y,hash:g}=new URL(
+n);s=decodeURIComponent(s),i=decodeURIComponent(i),l=decodeURIComponent(l);let x=i+":"+s,w=e?Object.
+fromEntries(y.entries()):f;return{href:r,protocol:t,auth:x,username:i,password:s,host:o,hostname:u,port:c,
+pathname:l,search:f,query:w,hash:g}}var ks=K(()=>{"use strict";h();a(vc,"parse")});var Lr=T((lp,Os)=>{"use strict";h();var Sc=(ks(),O(Ms)),Pr=(vr(),O(xr));function Rr(r){if(r.charAt(0)===
 "/"){var t=r.split(" ");return{host:t[0],database:t[1]}}var e=Sc.parse(/ |%[^a-f0-9]|%[a-f0-9][^a-f0-9]/i.
 test(r)?encodeURI(r).replace(/\%25(\d\d)/g,"%$1"):r,!0),t=e.query;for(var n in t)Array.isArray(t[n])&&
 (t[n]=t[n][t[n].length-1]);var i=(e.auth||":").split(":");if(t.user=i[0],t.password=i.splice(1).join(
@@ -762,7 +762,7 @@ cert=Pr.readFileSync(t.sslcert).toString()),t.sslkey&&(t.ssl.key=Pr.readFileSync
 t.sslrootcert&&(t.ssl.ca=Pr.readFileSync(t.sslrootcert).toString()),t.sslmode){case"disable":{t.ssl=
 !1;break}case"prefer":case"require":case"verify-ca":case"verify-full":break;case"no-verify":{t.ssl.rejectUnauthorized=
 !1;break}}return t}a(Rr,"parse");Os.exports=Rr;Rr.parse=Rr});var Lt=T((pp,Qs)=>{"use strict";h();var Ec=(Fs(),O(Bs)),Ds=it(),Us=Lr().parse,H=a(function(r,e,t){return t===
-void 0?t=y.env["PG"+r.toUpperCase()]:t===!1||(t=y.env[t]),e[r]||t||Ds[r]},"val"),Ac=a(function(){switch(y.
+void 0?t=m.env["PG"+r.toUpperCase()]:t===!1||(t=m.env[t]),e[r]||t||Ds[r]},"val"),Ac=a(function(){switch(m.
 env.PGSSLMODE){case"disable":return!1;case"prefer":case"require":case"verify-ca":case"verify-full":return!0;case"\
 no-verify":return{rejectUnauthorized:!1}}return Ds.ssl},"readSSLConfigFromEnvironment"),Ne=a(function(r){
 return"'"+(""+r).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'"},"quoteParamValue"),re=a(function(r,e,t){
@@ -778,7 +778,7 @@ this.client_encoding=H("client_encoding",e),this.replication=H("replication",e),
 H("fallback_application_name",e,!1),this.statement_timeout=H("statement_timeout",e,!1),this.lock_timeout=
 H("lock_timeout",e,!1),this.idle_in_transaction_session_timeout=H("idle_in_transaction_session_timeo\
 ut",e,!1),this.query_timeout=H("query_timeout",e,!1),e.connectionTimeoutMillis===void 0?this.connect_timeout=
-y.env.PGCONNECT_TIMEOUT||0:this.connect_timeout=Math.floor(e.connectionTimeoutMillis/1e3),e.keepAlive===
+m.env.PGCONNECT_TIMEOUT||0:this.connect_timeout=Math.floor(e.connectionTimeoutMillis/1e3),e.keepAlive===
 !1?this.keepalives=0:e.keepAlive===!0&&(this.keepalives=1),typeof e.keepAliveInitialDelayMillis=="nu\
 mber"&&(this.keepalives_idle=Math.floor(e.keepAliveInitialDelayMillis/1e3))}getLibpqConnectionString(e){
 var t=[];re(t,this,"user"),re(t,this,"password"),re(t,this,"port"),re(t,this,"application_name"),re(
@@ -801,7 +801,7 @@ _types.getTypeParser(n.dataTypeID,n.format||"text"):this._parsers[t]=Cc.getTypeP
 format||"text")}}};a(kr,"Result");var Mr=kr;Ns.exports=Mr});var Gs=T((bp,$s)=>{"use strict";h();var{EventEmitter:_c}=Se(),Hs=Ws(),js=st(),Ur=class Ur extends _c{constructor(e,t,n){
 super(),e=js.normalizeQueryConfig(e,t,n),this.text=e.text,this.values=e.values,this.rows=e.rows,this.
 types=e.types,this.name=e.name,this.binary=e.binary,this.portal=e.portal||"",this.callback=e.callback,
-this._rowMode=e.rowMode,y.domain&&e.callback&&(this.callback=y.domain.bind(e.callback)),this._result=
+this._rowMode=e.rowMode,m.domain&&e.callback&&(this.callback=m.domain.bind(e.callback)),this._result=
 new Hs(this._rowMode,this.types),this._results=this._result,this.isPreparedStatement=!1,this._canceledDueToError=
 !1,this._promise=null}requiresPreparation(){return this.name||this.rows?!0:!this.text||!this.values?
 !1:this.values.length>0}_checkForMultirow(){this._result.command&&(Array.isArray(this._results)||(this.
@@ -813,7 +813,7 @@ this._result.addRow(t)}}handleCommandComplete(e,t){this._checkForMultirow(),this
 e),this.rows&&t.sync()}handleEmptyQuery(e){this.rows&&e.sync()}handleError(e,t){if(this._canceledDueToError&&
 (e=this._canceledDueToError,this._canceledDueToError=!1),this.callback)return this.callback(e);this.
 emit("error",e)}handleReadyForQuery(e){if(this._canceledDueToError)return this.handleError(this._canceledDueToError,
-e);if(this.callback)try{this.callback(null,this._results)}catch(t){y.nextTick(()=>{throw t})}this.emit(
+e);if(this.callback)try{this.callback(null,this._results)}catch(t){m.nextTick(()=>{throw t})}this.emit(
 "end",this._results)}submit(e){if(typeof this.text!="string"&&typeof this.name!="string")return new Error(
 "A query must have either text or a name. Supplying neither is unsupported.");let t=e.parsedStatements[this.
 name];return this.text&&t&&this.text!==t?new Error(`Prepared statements must be unique - '${this.name}\
@@ -996,10 +996,10 @@ ssl,keepAlive:t.keepAlive||!1,keepAliveInitialDelayMillis:t.keepAliveInitialDela
 connectionParameters.client_encoding||"utf8"}),this.queryQueue=[],this.binary=t.binary||Cl.binary,this.
 processID=null,this.secretKey=null,this.ssl=this.connectionParameters.ssl||!1,this.ssl&&this.ssl.key&&
 Object.defineProperty(this.ssl,"key",{enumerable:!1}),this._connectionTimeoutMillis=t.connectionTimeoutMillis||
-0}_errorAllQueries(e){let t=a(n=>{y.nextTick(()=>{n.handleError(e,this.connection)})},"enqueueError");
+0}_errorAllQueries(e){let t=a(n=>{m.nextTick(()=>{n.handleError(e,this.connection)})},"enqueueError");
 this.activeQuery&&(t(this.activeQuery),this.activeQuery=null),this.queryQueue.forEach(t),this.queryQueue.
 length=0}_connect(e){var t=this,n=this.connection;if(this._connectionCallback=e,this._connecting||this.
-_connected){let i=new Error("Client has already been connected. You cannot reuse a client.");y.nextTick(
+_connected){let i=new Error("Client has already been connected. You cannot reuse a client.");m.nextTick(
 ()=>{e(i)});return}this._connecting=!0,this.connectionTimeoutHandle,this._connectionTimeoutMillis>0&&
 (this.connectionTimeoutHandle=setTimeout(()=>{n._ending=!0,n.stream.destroy(new Error("timeout expir\
 ed"))},this._connectionTimeoutMillis)),this.host&&this.host.indexOf("/")===0?n.connect(this.host+"/.\
@@ -1008,7 +1008,7 @@ startup(t.getStartupConf())}),n.on("sslconnect",function(){n.startup(t.getStartu
 n),n.once("end",()=>{let i=this._ending?new Error("Connection terminated"):new Error("Connection ter\
 minated unexpectedly");clearTimeout(this.connectionTimeoutHandle),this._errorAllQueries(i),this._ending||
 (this._connecting&&!this._connectionError?this._connectionCallback?this._connectionCallback(i):this.
-_handleErrorEvent(i):this._connectionError||this._handleErrorEvent(i)),y.nextTick(()=>{this.emit("en\
+_handleErrorEvent(i):this._connectionError||this._handleErrorEvent(i)),m.nextTick(()=>{this.emit("en\
 d")})})}connect(e){if(e){this._connect(e);return}return new this._Promise((t,n)=>{this._connect(i=>{
 i?n(i):t()})})}_attachListeners(e){e.on("authenticationCleartextPassword",this._handleAuthCleartextPassword.
 bind(this)),e.on("authenticationMD5Password",this._handleAuthMD5Password.bind(this)),e.on("authentic\
@@ -1060,18 +1060,18 @@ return this._types.setTypeParser(e,t,n)}getTypeParser(e,t){return this._types.ge
 return'"'+e.replace(/"/g,'""')+'"'}escapeLiteral(e){for(var t=!1,n="'",i=0;i<e.length;i++){var s=e[i];
 s==="'"?n+=s+s:s==="\\"?(n+=s+s,t=!0):n+=s}return n+="'",t===!0&&(n=" E"+n),n}_pulseQueryQueue(){if(this.
 readyForQuery===!0)if(this.activeQuery=this.queryQueue.shift(),this.activeQuery){this.readyForQuery=
-!1,this.hasExecuted=!0;let e=this.activeQuery.submit(this.connection);e&&y.nextTick(()=>{this.activeQuery.
+!1,this.hasExecuted=!0;let e=this.activeQuery.submit(this.connection);e&&m.nextTick(()=>{this.activeQuery.
 handleError(e,this.connection),this.readyForQuery=!0,this._pulseQueryQueue()})}else this.hasExecuted&&
 (this.activeQuery=null,this.emit("drain"))}query(e,t,n){var i,s,o,u,c;if(e==null)throw new TypeError(
 "Client was passed a null or undefined query");return typeof e.submit=="function"?(o=e.query_timeout||
 this.connectionParameters.query_timeout,s=i=e,typeof t=="function"&&(i.callback=i.callback||t)):(o=this.
 connectionParameters.query_timeout,i=new oo(e,t,n),i.callback||(s=new this._Promise((l,f)=>{i.callback=
-(m,g)=>m?f(m):l(g)}))),o&&(c=i.callback,u=setTimeout(()=>{var l=new Error("Query read timeout");y.nextTick(
+(y,g)=>y?f(y):l(g)}))),o&&(c=i.callback,u=setTimeout(()=>{var l=new Error("Query read timeout");m.nextTick(
 ()=>{i.handleError(l,this.connection)}),c(l),i.callback=()=>{};var f=this.queryQueue.indexOf(i);f>-1&&
 this.queryQueue.splice(f,1),this._pulseQueryQueue()},o),i.callback=(l,f)=>{clearTimeout(u),c(l,f)}),
 this.binary&&!i.binary&&(i.binary=!0),i._result&&!i._result._types&&(i._result._types=this._types),this.
-_queryable?this._ending?(y.nextTick(()=>{i.handleError(new Error("Client was closed and is not query\
-able"),this.connection)}),s):(this.queryQueue.push(i),this._pulseQueryQueue(),s):(y.nextTick(()=>{i.
+_queryable?this._ending?(m.nextTick(()=>{i.handleError(new Error("Client was closed and is not query\
+able"),this.connection)}),s):(this.queryQueue.push(i),this._pulseQueryQueue(),s):(m.nextTick(()=>{i.
 handleError(new Error("Client has encountered a connection error and is not queryable"),this.connection)}),
 s)}ref(){this.connection.ref()}unref(){this.connection.unref()}end(e){if(this._ending=!0,!this.connection.
 _connecting)if(e)e();else return this._Promise.resolve();if(this.activeQuery||!this._queryable?this.
@@ -1105,7 +1105,7 @@ if(!this._isFull())return this.newClient(e);throw new Error("unexpected conditio
 this._idle,n=>n.client===e);t!==void 0&&clearTimeout(t.timeoutId),this._clients=this._clients.filter(
 n=>n!==e),e.end(),this.emit("remove",e)}connect(e){if(this.ending){let i=new Error("Cannot use a poo\
 l after calling end on the pool");return e?e(i):this.Promise.reject(i)}let t=Dt(this.Promise,e),n=t.
-result;if(this._isFull()||this._idle.length){if(this._idle.length&&y.nextTick(()=>this._pulseQueue()),
+result;if(this._isFull()||this._idle.length){if(this._idle.length&&m.nextTick(()=>this._pulseQueue()),
 !this.options.connectionTimeoutMillis)return this._pendingQueue.push(new He(t.callback)),n;let i=a((u,c,l)=>{
 clearTimeout(o),t.callback(u,c,l)},"queueCallback"),s=new He(i),o=setTimeout(()=>{lo(this._pendingQueue,
 u=>u.callback===i),s.timedOut=!0,t.callback(new Error("timeout exceeded when trying to connect"))},this.
@@ -1118,7 +1118,7 @@ clearTimeout(i),t.on("error",n),o)this.log("client failed to connect",o),this._c
 filter(u=>u!==t),s&&(o=new Error("Connection terminated due to connection timeout",{cause:o})),this.
 _pulseQueue(),e.timedOut||e.callback(o,void 0,co);else{if(this.log("new client connected"),this.options.
 maxLifetimeSeconds!==0){let u=setTimeout(()=>{this.log("ending client due to expired lifetime"),this.
-_expired.add(t),this._idle.findIndex(l=>l.client===t)!==-1&&this._acquireClient(t,new He((l,f,m)=>m()),
+_expired.add(t),this._idle.findIndex(l=>l.client===t)!==-1&&this._acquireClient(t,new He((l,f,y)=>y()),
 n,!1)},this.options.maxLifetimeSeconds*1e3);u.unref(),t.once("end",()=>clearTimeout(u))}return this.
 _acquireClient(t,e,n,!0)}})}_acquireClient(e,t,n,i){i&&this.emit("connect",e),this.emit("acquire",e),
 e.release=this._releaseOnce(e,n),e.removeListener("error",n),t.timedOut?i&&this.options.verify?this.
@@ -1131,7 +1131,7 @@ _remove(e),this._pulseQueue();return}if(this._expired.has(e)){this.log("remove e
 _expired.delete(e),this._remove(e),this._pulseQueue();return}let s;this.options.idleTimeoutMillis&&this.
 _isAboveMin()&&(s=setTimeout(()=>{this.log("remove idle client"),this._remove(e)},this.options.idleTimeoutMillis),
 this.options.allowExitOnIdle&&s.unref()),this.options.allowExitOnIdle&&e.unref(),this._idle.push(new Rn(
-e,t,s)),this._pulseQueue()}query(e,t,n){if(typeof e=="function"){let s=Dt(this.Promise,e);return x(function(){
+e,t,s)),this._pulseQueue()}query(e,t,n){if(typeof e=="function"){let s=Dt(this.Promise,e);return v(function(){
 return s.callback(new Error("Passing a function as the first parameter to pool.query is not supporte\
 d"))}),s.result}typeof t=="function"&&(n=t,t=void 0);let i=Dt(this.Promise,n);return n=i.callback,this.
 connect((s,o)=>{if(s)return n(s);let u=!1,c=a(l=>{u||(u=!0,o.release(l),n(l))},"onError");o.once("er\
@@ -1163,9 +1163,9 @@ r,e)};je.prototype.catch=function(r){return this._getPromise().catch(r)};je.prot
 return this._promise?this._promise:(this._promise=new Promise(function(r,e){this._once("end",r),this.
 _once("error",e)}.bind(this)),this._promise)};je.prototype.submit=function(r){this.state="running";var e=this;
 this.native=r.native,r.native.arrayMode=this._arrayMode;var t=a(function(s,o,u){if(r.native.arrayMode=
-!1,x(function(){e.emit("_done")}),s)return e.handleError(s);e._emitRowEvents&&(u.length>1?o.forEach(
+!1,v(function(){e.emit("_done")}),s)return e.handleError(s);e._emitRowEvents&&(u.length>1?o.forEach(
 (c,l)=>{c.forEach(f=>{e.emit("row",f,u[l])})}):o.forEach(function(c){e.emit("row",c,u)})),e.state="e\
-nd",e.emit("end",u),e.callback&&e.callback(null,u)},"after");if(y.domain&&(t=y.domain.bind(t)),this.
+nd",e.emit("end",u),e.callback&&e.callback(null,u)},"after");if(m.domain&&(t=m.domain.bind(t)),this.
 name){this.name.length>63&&(console.error("Warning! Postgres only supports 63 characters for query n\
 ames."),console.error("You supplied %s (%s)",this.name,this.name.length),console.error("This can cau\
 se conflicts and silent errors executing queries"));var n=(this.values||[]).map(kn.prepareValue);if(r.
@@ -1180,10 +1180,10 @@ _types=new kl(r.types),this.native=new Ml({types:this._types}),this._queryQueue=
 _connecting=!1,this._connected=!1,this._queryable=!0;var e=this.connectionParameters=new Ul(r);this.
 user=e.user,Object.defineProperty(this,"password",{configurable:!0,enumerable:!1,writable:!0,value:e.
 password}),this.database=e.database,this.host=e.host,this.port=e.port,this.namedQueries={}};Y.Query=
-vo;Ol.inherits(Y,xo);Y.prototype._errorAllQueries=function(r){let e=a(t=>{y.nextTick(()=>{t.native=this.
+vo;Ol.inherits(Y,xo);Y.prototype._errorAllQueries=function(r){let e=a(t=>{m.nextTick(()=>{t.native=this.
 native,t.handleError(r)})},"enqueueError");this._hasActiveQuery()&&(e(this._activeQuery),this._activeQuery=
 null),this._queryQueue.forEach(e),this._queryQueue.length=0};Y.prototype._connect=function(r){var e=this;
-if(this._connecting){y.nextTick(()=>r(new Error("Client has already been connected. You cannot reuse\
+if(this._connecting){m.nextTick(()=>r(new Error("Client has already been connected. You cannot reuse\
  a client.")));return}this._connecting=!0,this.connectionParameters.getLibpqConnectionString(function(t,n){
 if(t)return r(t);e.native.connect(n,function(i){if(i)return e.native.end(),r(i);e._connected=!0,e.native.
 on("error",function(s){e._queryable=!1,e._errorAllQueries(s),e.emit("error",s)}),e.native.on("notifi\
@@ -1193,16 +1193,16 @@ _Promise((e,t)=>{this._connect(n=>{n?t(n):e()})})};Y.prototype.query=function(r,
 null)throw new TypeError("Client was passed a null or undefined query");if(typeof r.submit=="functio\
 n")s=r.query_timeout||this.connectionParameters.query_timeout,i=n=r,typeof e=="function"&&(r.callback=
 e);else if(s=this.connectionParameters.query_timeout,n=new vo(r,e,t),!n.callback){let c,l;i=new this.
-_Promise((f,m)=>{c=f,l=m}),n.callback=(f,m)=>f?l(f):c(m)}return s&&(u=n.callback,o=setTimeout(()=>{var c=new Error(
-"Query read timeout");y.nextTick(()=>{n.handleError(c,this.connection)}),u(c),n.callback=()=>{};var l=this.
+_Promise((f,y)=>{c=f,l=y}),n.callback=(f,y)=>f?l(f):c(y)}return s&&(u=n.callback,o=setTimeout(()=>{var c=new Error(
+"Query read timeout");m.nextTick(()=>{n.handleError(c,this.connection)}),u(c),n.callback=()=>{};var l=this.
 _queryQueue.indexOf(n);l>-1&&this._queryQueue.splice(l,1),this._pulseQueryQueue()},s),n.callback=(c,l)=>{
-clearTimeout(o),u(c,l)}),this._queryable?this._ending?(n.native=this.native,y.nextTick(()=>{n.handleError(
+clearTimeout(o),u(c,l)}),this._queryable?this._ending?(n.native=this.native,m.nextTick(()=>{n.handleError(
 new Error("Client was closed and is not queryable"))}),i):(this._queryQueue.push(n),this._pulseQueryQueue(),
-i):(n.native=this.native,y.nextTick(()=>{n.handleError(new Error("Client has encountered a connectio\
+i):(n.native=this.native,m.nextTick(()=>{n.handleError(new Error("Client has encountered a connectio\
 n error and is not queryable"))}),i)};Y.prototype.end=function(r){var e=this;this._ending=!0,this._connected||
 this.once("connect",this.end.bind(this,r));var t;return r||(t=new this._Promise(function(n,i){r=a(s=>s?
 i(s):n(),"cb")})),this.native.end(function(){e._errorAllQueries(new Error("Connection terminated")),
-y.nextTick(()=>{e.emit("end"),r&&r()})}),t};Y.prototype._hasActiveQuery=function(){return this._activeQuery&&
+m.nextTick(()=>{e.emit("end"),r&&r()})}),t};Y.prototype._hasActiveQuery=function(){return this._activeQuery&&
 this._activeQuery.state!=="error"&&this._activeQuery.state!=="end"};Y.prototype._pulseQueryQueue=function(r){
 if(this._connected&&!this._hasActiveQuery()){var e=this._queryQueue.shift();if(!e){r||this.emit("dra\
 in");return}this._activeQuery=e,e.submit(this);var t=this;e.once("_done",function(){t._pulseQueryQueue()})}};
@@ -1212,7 +1212,7 @@ Y.prototype.unref=function(){};Y.prototype.setTypeParser=function(r,e,t){return 
 r,e,t)};Y.prototype.getTypeParser=function(r,e){return this._types.getTypeParser(r,e)}});var On=T((ad,Ao)=>{"use strict";h();Ao.exports=Eo()});var ct=T((cd,lt)=>{"use strict";h();var Dl=uo(),Ql=it(),ql=Tn(),Nl=ho(),{DatabaseError:Wl}=An(),Hl=a(
 r=>{var e;return e=class extends Nl{constructor(n){super(n,r)}},a(e,"BoundPool"),e},"poolFactory"),Un=a(
 function(r){this.defaults=Ql,this.Client=r,this.Query=this.Client.Query,this.Pool=Hl(this.Client),this.
-_pools=[],this.Connection=ql,this.types=tt(),this.DatabaseError=Wl},"PG");typeof y.env.NODE_PG_FORCE_NATIVE<
+_pools=[],this.Connection=ql,this.types=tt(),this.DatabaseError=Wl},"PG");typeof m.env.NODE_PG_FORCE_NATIVE<
 "u"?lt.exports=new Un(On()):(lt.exports=new Un(Dl),Object.defineProperty(lt.exports,"native",{configurable:!0,
 enumerable:!1,get(){var r=null;try{r=new Un(On())}catch(e){if(e.code!=="MODULE_NOT_FOUND")throw e}return Object.
 defineProperty(lt.exports,"native",{value:r}),r}}))});var Vl={};X(Vl,{Client:()=>$e,DatabaseError:()=>pe.DatabaseError,NeonDbError:()=>q,NeonQueryPromise:()=>me,
@@ -1226,12 +1226,12 @@ ci(r,t,e[t]);return r},"__spreadValues"),va=a((r,e)=>ma(r,ga(e)),"__spreadProps"
 new Uint16Array([258]).buffer)[0]===2,Ea=new TextDecoder,Zt=new TextEncoder,dt=Zt.encode("0123456789\
 abcdef"),yt=Zt.encode("0123456789ABCDEF"),Aa=Zt.encode("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr\
 stuvwxyz0123456789+/");var fi=Aa.slice();fi[62]=45;fi[63]=95;var Ke,mt;function Ca(r,{alphabet:e,scratchArr:t}={}){if(!Ke)if(Ke=
-new Uint16Array(256),mt=new Uint16Array(256),li)for(let S=0;S<256;S++)Ke[S]=dt[S&15]<<8|dt[S>>>4],mt[S]=
-yt[S&15]<<8|yt[S>>>4];else for(let S=0;S<256;S++)Ke[S]=dt[S&15]|dt[S>>>4]<<8,mt[S]=yt[S&15]|yt[S>>>4]<<
+new Uint16Array(256),mt=new Uint16Array(256),li)for(let w=0;w<256;w++)Ke[w]=dt[w&15]<<8|dt[w>>>4],mt[w]=
+yt[w&15]<<8|yt[w>>>4];else for(let w=0;w<256;w++)Ke[w]=dt[w&15]|dt[w>>>4]<<8,mt[w]=yt[w&15]|yt[w>>>4]<<
 8;r.byteOffset%4!==0&&(r=new Uint8Array(r));let n=r.length,i=n>>>1,s=n>>>2,o=t||new Uint16Array(n),u=new Uint32Array(
-r.buffer,r.byteOffset,s),c=new Uint32Array(o.buffer,o.byteOffset,i),l=e==="upper"?mt:Ke,f=0,m=0,g;if(li)
-for(;f<s;)g=u[f++],c[m++]=l[g>>>8&255]<<16|l[g&255],c[m++]=l[g>>>24]<<16|l[g>>>16&255];else for(;f<s;)
-g=u[f++],c[m++]=l[g>>>24]<<16|l[g>>>16&255],c[m++]=l[g>>>8&255]<<16|l[g&255];for(f<<=2;f<n;)o[f]=l[r[f++]];
+r.buffer,r.byteOffset,s),c=new Uint32Array(o.buffer,o.byteOffset,i),l=e==="upper"?mt:Ke,f=0,y=0,g;if(li)
+for(;f<s;)g=u[f++],c[y++]=l[g>>>8&255]<<16|l[g&255],c[y++]=l[g>>>24]<<16|l[g>>>16&255];else for(;f<s;)
+g=u[f++],c[y++]=l[g>>>24]<<16|l[g>>>16&255],c[y++]=l[g>>>8&255]<<16|l[g&255];for(f<<=2;f<n;)o[f]=l[r[f++]];
 return Ea.decode(o.subarray(0,n))}a(Ca,"_toHex");function _a(r,e={}){let t="",n=r.length,i=Sa>>>1,s=Math.
 ceil(n/i),o=new Uint16Array(s>1?i:n),u=va(xa({},e),{scratchArr:o});for(let c=0;c<s;c++){let l=c*i,f=l+
 i;t+=Ca(r.subarray(l,f),u)}return t}a(_a,"_toHexChunked");function hi(r,e={}){return e.alphabet!=="u\
@@ -1289,20 +1289,20 @@ ring"?r:String.prototype.toWellFormed?r.toWellFormed():r.replace(/[\uD800-\uDBFF
 e=>e.length===2?e:"\uFFFD")}a(fs,"stringToWellFormed");function hs(r){let{query:e,params:t}=r instanceof
 Me?r.toParameterizedQuery():r;return{query:fs(e),params:t.map(n=>Hu(fs((0,ys.prepareValue)(n))))}}a(
 hs,"prepareQuery");function mr(r,e={}){typeof r!="string"&&(e=r??{},r=void 0);let{arrayMode:t,fullResults:n,
-fetchOptions:i,isolationLevel:s,readOnly:o,deferrable:u,authToken:c,disableWarningInBrowsers:l}=e;function f(g,...w){
-if(!(Array.isArray(g)&&Array.isArray(g.raw)&&Array.isArray(w)))throw new Error('This function can no\
+fetchOptions:i,isolationLevel:s,readOnly:o,deferrable:u,authToken:c,disableWarningInBrowsers:l}=e;function f(g,...x){
+if(!(Array.isArray(g)&&Array.isArray(g.raw)&&Array.isArray(x)))throw new Error('This function can no\
 w be called only as a tagged-template function: sql`SELECT ${value}`, not sql("SELECT $1", [value], \
 options). For a conventional function call with value placeholders ($1, $2, etc.), use sql.query("SE\
-LECT $1", [value], options).');return new me(m,new Me(g,w))}a(f,"templateFn"),f.query=(g,w,S)=>new me(
-m,{query:g,params:w??[]},S),f.unsafe=g=>new ke(g),f.transaction=async(g,w)=>{if(typeof g=="function"&&
+LECT $1", [value], options).');return new me(y,new Me(g,x))}a(f,"templateFn"),f.query=(g,x,w)=>new me(
+y,{query:g,params:x??[]},w),f.unsafe=g=>new ke(g),f.transaction=async(g,x)=>{if(typeof g=="function"&&
 (g=g(f)),!Array.isArray(g))throw new Error(ls);g.forEach(Q=>{if(!(Q instanceof me))throw new Error(ls)});
-let S=g.map(Q=>Q.queryData),k=g.map(Q=>Q.opts??{});return m(S,k,w)};async function m(g,w,S){let{fetchEndpoint:k,
+let w=g.map(Q=>Q.queryData),k=g.map(Q=>Q.opts??{});return y(w,k,x)};async function y(g,x,w){let{fetchEndpoint:k,
 fetchFunction:Q}=he,de=Array.isArray(g)?{queries:g.map(G=>hs(G))}:hs(g),I=i??{},C=t??!1,ne=n??!1,ie=s,
-j=o,oe=u;S!==void 0&&(S.fetchOptions!==void 0&&(I={...I,...S.fetchOptions}),S.arrayMode!==void 0&&(C=
-S.arrayMode),S.fullResults!==void 0&&(ne=S.fullResults),S.isolationLevel!==void 0&&(ie=S.isolationLevel),
-S.readOnly!==void 0&&(j=S.readOnly),S.deferrable!==void 0&&(oe=S.deferrable)),w!==void 0&&!Array.isArray(
-w)&&w.fetchOptions!==void 0&&(I={...I,...w.fetchOptions});let ae=c;!Array.isArray(w)&&w?.authToken!==
-void 0&&(ae=w.authToken);let we=di(e,S??{},Array.isArray(w)||!w?{}:w),{resolvedConnectionString:R,resolvedURL:$}=await yi(
+j=o,oe=u;w!==void 0&&(w.fetchOptions!==void 0&&(I={...I,...w.fetchOptions}),w.arrayMode!==void 0&&(C=
+w.arrayMode),w.fullResults!==void 0&&(ne=w.fullResults),w.isolationLevel!==void 0&&(ie=w.isolationLevel),
+w.readOnly!==void 0&&(j=w.readOnly),w.deferrable!==void 0&&(oe=w.deferrable)),x!==void 0&&!Array.isArray(
+x)&&x.fetchOptions!==void 0&&(I={...I,...x.fetchOptions});let ae=c;!Array.isArray(x)&&x?.authToken!==
+void 0&&(ae=x.authToken);let we=di(e,w??{},Array.isArray(x)||!x?{}:x),{resolvedConnectionString:R,resolvedURL:$}=await yi(
 r,we,{application_name:vt}),Ae=typeof k=="function"?k($.hostname,$.port,{jwtAuth:ae!==void 0}):k,ue={
 "Neon-Connection-String":R,"Neon-Raw-Text-Output":"true","Neon-Array-Mode":"true"},Ie=await ju(ae);Ie&&
 (ue.Authorization=`Bearer ${Ie}`),Array.isArray(g)&&(ie!==void 0&&(ue["Neon-Batch-Isolation-Level"]=
@@ -1310,12 +1310,12 @@ ie),j!==void 0&&(ue["Neon-Batch-Read-Only"]=String(j)),oe!==void 0&&(ue["Neon-Ba
 oe))),l||he.disableWarningInBrowsers||Ve();let ce;try{ce=await(Q??fetch)(Ae,{method:"POST",body:JSON.
 stringify(de),headers:ue,...I})}catch(G){let N=new q(`Error connecting to database: ${G}`);throw N.sourceError=
 G,N}if(ce.ok){let G=await ce.json();if(Array.isArray(g)){let N=G.results;if(!Array.isArray(N))throw new q(
-"Neon internal error: unexpected result format");return N.map((be,J)=>{let se=w[J]??{},qt=se.arrayMode??
-C,Ro=se.fullResults??ne;return ps(be,{arrayMode:qt,fullResults:Ro,types:se.types})})}else{let N=w??{},
+"Neon internal error: unexpected result format");return N.map((be,J)=>{let se=x[J]??{},qt=se.arrayMode??
+C,Ro=se.fullResults??ne;return ps(be,{arrayMode:qt,fullResults:Ro,types:se.types})})}else{let N=x??{},
 be=N.arrayMode??C,J=N.fullResults??ne;return ps(G,{arrayMode:be,fullResults:J,types:N.types})}}else{
 let{status:G}=ce;if(G===400){let N=await ce.json(),be=new q(N.message);for(let J of er)be[J]=N[J]??void 0;
 throw be}else{let N=await ce.text();throw new q(`Server error (HTTP status ${G}): ${N}`)}}}return a(
-m,"execute"),f}a(mr,"neon");function ps(r,{arrayMode:e,fullResults:t,types:n}){let i=new ds.default(
+y,"execute"),f}a(mr,"neon");function ps(r,{arrayMode:e,fullResults:t,types:n}){let i=new ds.default(
 n),s=r.fields.map(c=>c.name),o=r.fields.map(c=>i.getTypeParser(c.dataTypeID)),u=e===!0?r.rows.map(c=>c.
 map((l,f)=>l===null?null:o[f](l))):r.rows.map(c=>Object.fromEntries(c.map((l,f)=>[s[f],l===null?null:
 o[f](l)])));return t?(r.viaNeonFetch=!0,r.rowAsArray=e,r.rows=u,r._parsers=o,r._types=i,r):u}a(ps,"p\
@@ -1329,7 +1329,7 @@ oth Postgres (e.g. ?sslmode=require in the connection string + forceDisablePgSSL
 bSocket tunnel (useSecureWebSocket = true). Double encryption will increase latency and CPU usage. I\
 t may be appropriate to disable SSL in the Postgres connection parameters or set forceDisablePgSSL =\
  true.");let i=typeof this.config!="string"&&this.config?.host!==void 0||typeof this.config!="string"&&
-this.config?.connectionString!==void 0||y.env.PGHOST!==void 0,s=y.env.USER??y.env.USERNAME;if(!i&&this.
+this.config?.connectionString!==void 0||m.env.PGHOST!==void 0,s=m.env.USER??m.env.USERNAME;if(!i&&this.
 host==="localhost"&&this.user===s&&this.database===s&&this.password===null)throw new Error(`No datab\
 ase host or connection string was set, and key parameters have default values (host: localhost, user\
 : ${s}, db: ${s}, password: null). Is an environment variable missing? Alternatively, if you intende\
@@ -1337,31 +1337,32 @@ d to connect with these parameters, please set the host to 'localhost' explicitl
 t),u=n.pipelineTLS&&this.ssl,c=n.pipelineConnect==="password";if(!u&&!n.pipelineConnect)return o;let l=this.
 connection;if(u&&l.on("connect",()=>l.stream.emit("data","S")),c){l.removeAllListeners("authenticati\
 onCleartextPassword"),l.removeAllListeners("readyForQuery"),l.once("readyForQuery",()=>l.on("readyFo\
-rQuery",this._handleReadyForQuery.bind(this)));let f=this.password,m=Promise.resolve(typeof f=="func\
-tion"?f():f),g=this.ssl?"sslconnect":"connect";l.on(g,()=>{this.neonConfig.disableWarningInBrowsers||
-Ve(),m.then(w=>{this.password=w,this._handleAuthCleartextPassword(),this._handleReadyForQuery()}).catch(
-w=>l.emit("error",w))})}return o}async _handleAuthSASLContinue(t){if(typeof crypto>"u"||crypto.subtle===
-void 0||crypto.subtle.importKey===void 0)throw new Error("Cannot use SASL auth when `crypto.subtle` \
-is not defined");let n=crypto.subtle,i=this.saslSession,s=this.password,o=t.data;if(i.message!=="SAS\
-LInitialResponse"||typeof s!="string"||typeof o!="string")throw new Error("SASL: protocol error");let u=Object.
-fromEntries(o.split(",").map(J=>{if(!/^.=/.test(J))throw new Error("SASL: Invalid attribute pair ent\
-ry");let se=J[0],qt=J.substring(2);return[se,qt]})),c=u.r,l=u.s,f=u.i;if(!c||!/^[!-+--~]+$/.test(c))
-throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce missing/unprintable");if(!l||!/^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.
+rQuery",this._handleReadyForQuery.bind(this)));let f=this.password,y=Promise.resolve().then(()=>typeof f==
+"function"?f():f);y.catch(()=>{});let g=!1;l.once("error",()=>{g=!0});let x=this.ssl?"sslconnect":"c\
+onnect";l.once(x,()=>{this.neonConfig.disableWarningInBrowsers||Ve(),y.then(w=>{this.password=w,this.
+_handleAuthCleartextPassword(),this._handleReadyForQuery()}).catch(w=>{g||l.emit("error",w||new Error(
+"Password function rejected"))})})}return o}async _handleAuthSASLContinue(t){if(typeof crypto>"u"||crypto.
+subtle===void 0||crypto.subtle.importKey===void 0)throw new Error("Cannot use SASL auth when `crypto\
+.subtle` is not defined");let n=crypto.subtle,i=this.saslSession,s=this.password,o=t.data;if(i.message!==
+"SASLInitialResponse"||typeof s!="string"||typeof o!="string")throw new Error("SASL: protocol error");
+let u=Object.fromEntries(o.split(",").map(J=>{if(!/^.=/.test(J))throw new Error("SASL: Invalid attri\
+bute pair entry");let se=J[0],qt=J.substring(2);return[se,qt]})),c=u.r,l=u.s,f=u.i;if(!c||!/^[!-+--~]+$/.
+test(c))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce missing/unprintable");if(!l||!/^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.
 test(l))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: salt missing/not base64");if(!f||!/^[1-9][0-9]*$/.
 test(f))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: missing/invalid iteration count");if(!c.startsWith(
 i.clientNonce))throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not start with c\
 lient nonce");if(c.length===i.clientNonce.length)throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: \
-server nonce is too short");let m=parseInt(f,10),g=d.from(l,"base64"),w=new TextEncoder,S=w.encode(s),
-k=await n.importKey("raw",S,{name:"HMAC",hash:{name:"SHA-256"}},!1,["sign"]),Q=new Uint8Array(await n.
-sign("HMAC",k,d.concat([g,d.from([0,0,0,1])]))),de=Q;for(var I=0;I<m-1;I++)Q=new Uint8Array(await n.
+server nonce is too short");let y=parseInt(f,10),g=d.from(l,"base64"),x=new TextEncoder,w=x.encode(s),
+k=await n.importKey("raw",w,{name:"HMAC",hash:{name:"SHA-256"}},!1,["sign"]),Q=new Uint8Array(await n.
+sign("HMAC",k,d.concat([g,d.from([0,0,0,1])]))),de=Q;for(var I=0;I<y-1;I++)Q=new Uint8Array(await n.
 sign("HMAC",k,Q)),de=d.from(de.map((J,se)=>de[se]^Q[se]));let C=de,ne=await n.importKey("raw",C,{name:"\
-HMAC",hash:{name:"SHA-256"}},!1,["sign"]),ie=new Uint8Array(await n.sign("HMAC",ne,w.encode("Client \
-Key"))),j=await n.digest("SHA-256",ie),oe="n=*,r="+i.clientNonce,ae="r="+c+",s="+l+",i="+m,we="c=biw\
+HMAC",hash:{name:"SHA-256"}},!1,["sign"]),ie=new Uint8Array(await n.sign("HMAC",ne,x.encode("Client \
+Key"))),j=await n.digest("SHA-256",ie),oe="n=*,r="+i.clientNonce,ae="r="+c+",s="+l+",i="+y,we="c=biw\
 s,r="+c,R=oe+","+ae+","+we,$=await n.importKey("raw",j,{name:"HMAC",hash:{name:"SHA-256"}},!1,["sign"]);
-var Ae=new Uint8Array(await n.sign("HMAC",$,w.encode(R))),ue=d.from(ie.map((J,se)=>ie[se]^Ae[se])),Ie=ue.
+var Ae=new Uint8Array(await n.sign("HMAC",$,x.encode(R))),ue=d.from(ie.map((J,se)=>ie[se]^Ae[se])),Ie=ue.
 toString("base64");let ce=await n.importKey("raw",C,{name:"HMAC",hash:{name:"SHA-256"}},!1,["sign"]),
-G=await n.sign("HMAC",ce,w.encode("Server Key")),N=await n.importKey("raw",G,{name:"HMAC",hash:{name:"\
-SHA-256"}},!1,["sign"]);var be=d.from(await n.sign("HMAC",N,w.encode(R)));i.message="SASLResponse",i.
+G=await n.sign("HMAC",ce,x.encode("Server Key")),N=await n.importKey("raw",G,{name:"HMAC",hash:{name:"\
+SHA-256"}},!1,["sign"]);var be=d.from(await n.sign("HMAC",N,x.encode(R)));i.message="SASLResponse",i.
 serverSignature=be.toString("base64"),i.response=we+",p="+Ie,this.connection.sendSCRAMClientFinalMessage(
 this.saslSession.response)}};a(Dn,"NeonClient");var $e=Dn;ze();var To=xe(Lt());var jl=["options","application_name","fallback_application_name","replication","statement_timeout","\
 lock_timeout","idle_in_transaction_session_timeout","query_timeout"],Qn=class Qn extends _o.Pool{constructor(){
